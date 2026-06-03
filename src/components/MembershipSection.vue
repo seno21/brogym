@@ -5,14 +5,16 @@
     <div class="container">
       <h2 class="section-title">Paket Membership</h2>
       <p class="section-subtitle">
-        Pilih paket yang sesuai dengan kebutuhan fitnessmu. Semua akses penuh
-        ke seluruh area gym.
+        Pilih paket yang sesuai dengan kebutuhan fitnessmu. Semua akses penuh ke seluruh area gym.
       </p>
       <div class="membership__grid">
         <div
           v-for="pkg in packages"
           :key="pkg.name"
-          :class="['membership__card', { 'membership__card--popular': pkg.popular, 'membership__card--premium': pkg.premium }]"
+          :class="[
+            'membership__card',
+            { 'membership__card--popular': pkg.popular, 'membership__card--premium': pkg.premium },
+          ]"
         >
           <div v-if="pkg.badge" class="membership__badge">
             {{ pkg.badge }}
@@ -25,11 +27,7 @@
               <span class="membership__price-period">/ {{ pkg.period }}</span>
             </div>
             <ul class="membership__benefits">
-              <li
-                v-for="benefit in pkg.benefits"
-                :key="benefit"
-                class="membership__benefit"
-              >
+              <li v-for="benefit in pkg.benefits" :key="benefit" class="membership__benefit">
                 <i class="fas fa-check"></i>
                 {{ benefit }}
               </li>
@@ -38,7 +36,11 @@
               :href="waLink"
               target="_blank"
               rel="noopener noreferrer"
-              :class="['btn', pkg.popular || pkg.premium ? 'btn-primary' : 'btn-secondary', 'membership__btn']"
+              :class="[
+                'btn',
+                pkg.popular || pkg.premium ? 'btn-primary' : 'btn-secondary',
+                'membership__btn',
+              ]"
             >
               Daftar Sekarang
             </a>
@@ -53,11 +55,12 @@
 export default {
   data() {
     return {
-      waLink: 'https://wa.me/6287772111391?text=Halo%20BRO%20GYM%2C%20saya%20tertarik%20dengan%20paket%20membership',
+      waLink:
+        'https://wa.me/6287772111391?text=Halo%20BRO%20GYM%2C%20saya%20tertarik%20dengan%20paket%20membership',
       packages: [
         {
           name: 'Harian',
-          price: '25.000',
+          price: '12.000',
           period: 'hari',
           popular: false,
           premium: false,
@@ -86,7 +89,7 @@ export default {
         },
         {
           name: 'Tahunan',
-          price: '1.500.000',
+          price: '1.200.000',
           period: 'tahun',
           popular: false,
           premium: true,
